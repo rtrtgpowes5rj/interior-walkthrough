@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eeece6"><link rel="icon" href="data:,"><title>Интерьер — 3D-прогулка</title></head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" id="homeLink" aria-label="Вся квартира"><b>Интерьер</b></a>
+    <div class="intro"><h1>3D-прогулка</h1><p>62,49 м² · новая планировка</p></div>
+    <div class="rooms-heading"><span class="eyebrow">Пространства</span><span>09</span></div>
+    <nav id="roomNav" aria-label="Помещения квартиры"></nav>
+    <div class="palette"><span class="eyebrow">Материалы</span><div class="palette-buttons"><button data-palette="warm" class="selected" aria-pressed="true"><i class="swatch warm"></i> Дуб / navy</button><button data-palette="contrast" aria-pressed="false"><i class="swatch contrast"></i> Navy / терракота</button></div><p id="paletteText">Светлый дуб, тёплый камень,<br>navy и мягкая охра.</p></div>
+    <div class="sidebar-foot">Концепция ремонта и мебели <b>2,5 млн ₽</b></div>
+  </aside>
+  <main id="viewport">
+    <canvas id="scene" aria-label="Интерактивная 3D-модель квартиры" tabindex="0"></canvas>
+    <header class="toolbar"><div class="modes" role="group" aria-label="Режим просмотра"><button data-mode="plan" class="selected" aria-pressed="true">Макет</button><button data-mode="top" aria-pressed="false">Сверху</button><button data-mode="walk" aria-pressed="false">Прогулка</button></div><div class="tools"><button id="lightButton" aria-pressed="false">Дневной свет</button><button id="mapButton" aria-expanded="false">План</button><button id="helpButton" aria-expanded="false">Управление</button></div></header>
+    <section class="room-caption" aria-live="polite"><span class="eyebrow" id="roomKicker">Общий вид</span><h2 id="roomTitle">Вся квартира</h2><p id="roomDescription">Девять пространств для жизни, работы и отдыха.</p></section>
+    <div class="view-actions"><button id="kitchenView">Ракурс кухни</button><button id="resetButton">Вся квартира</button><button id="captureButton">Сохранить кадр</button></div>
+    <section class="minimap-panel" id="mapPanel" hidden><div class="panel-head"><b>Планировка</b><button id="closeMap">Закрыть</button></div><svg id="minimap" viewBox="-20 -20 1100 760" role="img" aria-label="План квартиры, выбор комнаты"></svg><p>Глухая стена отделяет кабинет от гостиной.</p><small id="routeStatus"></small></section>
+    <section class="help-panel" id="helpPanel" hidden><div class="panel-head"><b>Как осмотреть квартиру</b><button id="closeHelp">Закрыть</button></div><p><b>Макет:</b> тяните мышью для вращения; правая кнопка — сдвиг; колесо — масштаб.</p><p><b>Прогулка:</b> WASD / стрелки — движение, тяните мышью — обзор, двойной клик — свободная мышь, Esc — вернуть курсор. Колесо — поле зрения.</p><p><b>Телефон:</b> удерживайте джойстик слева для движения, свободной областью экрана осматривайтесь.</p><div id="diagnostics"></div></section>
+    <div class="walk-tip" id="walkPrompt" hidden>Тяните мышью, чтобы осмотреться · WASD — движение</div>
+    <div class="touch-controls" id="touchControls" hidden><div class="joystick" id="joystick" role="application" aria-label="Джойстик движения"><div class="joystick-ring"></div><div class="joystick-stick" id="joystickStick"></div></div><div class="touch-copy"><b>ДВИЖЕНИЕ</b><span>Удерживайте и ведите</span></div></div>
+    <div class="loading" id="loading"><span>3D-ИНТЕРЬЕР</span><p>Загружаются материалы и свет…</p></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body></html>
