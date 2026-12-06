@@ -27,7 +27,7 @@ const minimap=createMinimap($('minimap'),{onRoom:focusRoom});
 const walk=new WalkControls(camera,canvas,{onLock:locked=>{$('walkPrompt').hidden=locked||mode!=='walk';},onChange:(p,yaw)=>{minimap.update(p.x,p.z,yaw);const r=roomAt(p.x,p.z);if(r&&r.id!==activeRoom)setActive(r.id);}});
 function enterRoom(room){
   // Keep the validated standing point and frame the fixtures when entering.
-  const views={bath:{yaw:-2.12,pitch:-.47},wc:{yaw:-1.12,pitch:-.43}};
+  const views={bath:{yaw:-1.98,pitch:-.49},wc:{yaw:-1.92,pitch:-.48}};
   walk.enter({...room.walk,...views[room.id]});
 }
 function setActive(id){activeRoom=id;const r=roomById(id);$('roomTitle').textContent=r?r.name:'Вся квартира';$('roomKicker').textContent=r?`${r.area} / ${r.index}`:'Общий вид';$('roomDescription').textContent=r?descriptions[id]:'Девять пространств для жизни, работы и отдыха.';document.querySelectorAll('#roomNav button').forEach(b=>{b.classList.toggle('active',b.dataset.room===id);b.setAttribute('aria-pressed',b.dataset.room===id?'true':'false');});}
